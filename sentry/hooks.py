@@ -192,6 +192,6 @@ def initialize_sentry(config):
 
 def post_load():
     # A staging copy can carry the production DSN in its configuration.
-    if os.environ.get("ODOO_STAGE") in {"development", "staging"}:
+    if os.environ.get("ODOO_STAGE") in {"dev", "development", "staging"}:
         return
     initialize_sentry(sentry_config)

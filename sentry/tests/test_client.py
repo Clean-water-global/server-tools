@@ -362,7 +362,7 @@ class TestServerWideLoading(TransactionCase):
 
     def test_dont_send_from_hosted_test_branches(self):
         with patch.object(sentry_hooks, "initialize_sentry") as init:
-            for stage in ("staging", "development"):
+            for stage in ("staging", "development", "dev"):
                 with patch.dict(os.environ, ODOO_STAGE=stage):
                     sentry_hooks.post_load()
             init.assert_not_called()
